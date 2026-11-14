@@ -1,7 +1,7 @@
 id=playintegrityfix
 name=Play Integrity Fork
-version=v19
+version=v7.0.0
 versionCode=190001
-author=osm0sis & chiteroman @ xda-developers
-description=Fix Play Integrity <A13 verdicts and Google Wallet/RCS on Android 7+
-updateJson=https://raw.githubusercontent.com/osm0sis/PlayIntegrityFork/main/update.json
+author=Andrei
+description=Fix Play Integrity < Android 13 Verdicts and Google Wallet / RCS on Android 7+
+updateJson=https://raw.githubusercontent.com/AndreiMikh/PlayIntegrityFork/main/update.json
