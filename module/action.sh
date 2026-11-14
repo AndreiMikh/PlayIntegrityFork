@@ -3,7 +3,7 @@ MODPATH="${0%/*}"
 # support launching WebUI from Magisk app then exit early
 if [ "$MMRL" != "true" ] && [[ -n "$MAGISKTMP" || "$TMPDIR" = *"magisk"* ]]; then
     if pm path io.github.a13e300.ksuwebui >/dev/null 2>&1; then
-        echo "- Launching WebUI in KSUWebUIStandalone ..."
+        echo "- Launching WebUI in KSUWebUI Standalone ..."
         am start -n "io.github.a13e300.ksuwebui/.WebUIActivity" -e id "playintegrityfix"
         exit 0
     fi
@@ -28,6 +28,6 @@ echo -e "\nDone!"
 
 # warn since KernelSU/APatch's implementation automatically closes if successful
 if [ "$KSU" = "true" -o "$APATCH" = "true" ] && [ "$KSU_NEXT" != "true" ] && [ "$KSU_SUKISU" != "true" ] && [ "$WKSU" != "true" ] && [ "$MMRL" != "true" ]; then
-    echo -e "\nClosing dialog in 20 seconds ..."
+    echo -e "\nClosing Dialog in 20 Seconds..."
     sleep 20
 fi
