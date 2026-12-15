@@ -142,7 +142,7 @@
   </div>
 
   <div class="card">
-    <div class="stat-top"><span class="lbl">Auto-PIF</span></div>
+    <div class="stat-top"><span class="lbl">Auto</span></div>
     <div class="seg" id="seg">
       <button data-mode="match" id="segMatch">Auto-Match Device (Default)</button>
       <button data-mode="random" id="segRandom">Force Random</button>
@@ -208,7 +208,7 @@
         <button onclick="openPropEditor()">Manual Edit</button>
       </div>
       <div class="util mt-10">
-        <button onclick="savePifLog()">Save PIF Logcat</button>
+        <button onclick="savePifLog()">Save Logcat</button>
       </div>
     </details>
   </div>
@@ -224,7 +224,7 @@
 <div class="modal-backdrop" id="editorModal">
   <div class="modal-card">
     <div class="modal-head">
-      <span class="lbl">Custom PIF Prop</span>
+      <span class="lbl">Custom Prop</span>
       <button class="ic" onclick="closePropEditor()" title="Close">✕</button>
     </div>
     <textarea id="propEditorArea" class="modal-area" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
@@ -237,7 +237,7 @@
 
 <div class="modal-backdrop" id="confirmModal">
   <div class="confirm-card">
-    <div class="confirm-msg" id="confirmMsg">Delete Custom PIF Prop?</div>
+    <div class="confirm-msg" id="confirmMsg">Delete Custom Prop?</div>
     <div class="util mt-0">
       <button id="confirmNo">No</button>
       <button class="primary" id="confirmYes">Yes</button>
@@ -476,18 +476,18 @@ function showConfirm(msg) {
 }
 
 async function deletePropFile() {
-  if (!(await showConfirm("Delete custom.pif.prop?"))) return;
+  if (!(await showConfirm("Delete Custom Prop?"))) return;
   busy(true);
   $("#outBox").open = true;
   try {
     await exec(`rm -f ${CFG}`);
     log(`Removed ${CFG}`, "m");
     await killPi();
-    toast("Deleted custom.pif.prop");
-    log(`✓ custom.pif.prop deleted`, "g");
+    toast("Deleted Custom Prop");
+    log(`✓ Custom Prop Deleted`, "g");
   } catch(e) {
     log(e.message, "e");
-    toast("Delete failed");
+    toast("Delete Failed");
   }
   await refresh();
   busy(false);
@@ -497,11 +497,11 @@ async function savePifLog() {
   busy(true);
   await refresh();
   $("#outBox").open=true;
-  toast("Saving PIF Logcat to /sdcard…");
+  toast("Saving Logcat to SDCard…");
   log("\n# logcat -d | grep 'PIF/'","g");
   try{
     await exec(`logcat -d | grep 'PIF/' >/sdcard/pif.log`);
-    log("✓ Logcat saved to /sdcard/pif.log","g");
+    log("✓ Logcat Saved to SDCcard/pif.log","g");
   } catch(e){log(e.message,"e");}
   busy(false);
 }
@@ -612,8 +612,8 @@ async function savePropEditor() {
     await exec(`echo "${b64}" | base64 -d > ${CFG}`);
     log(`Saved Manual Edits to ${CFG}`, "m");
     await killPi();
-    toast("Saved Custom PIF Prop");
-    log(`✓ Custom PIF Prop Updated`, "g");
+    toast("Saved Custom Prop");
+    log(`✓ Custom Prop Updated`, "g");
   } catch(e) {
     log(e.message, "e");
     toast("Save Failed");
