@@ -5,7 +5,7 @@
 # (com.google.android.gms.unstable and com.android.vending)
 
 if [ "$USER" != "root" -a "$(whoami 2>/dev/null)" != "root" ]; then
-  echo "killpi: need root permissions";
+  echo "KillPI: Need Root Permissions";
   exit 1;
 fi;
 
