@@ -2,17 +2,16 @@
 schemaVersion: 1
 id: playintegrityfork
 name: Play Integrity Fork
-summary: Fix Play Integrity verdicts and Google Wallet/RCS on Android 7+
+summary: Fix Play Integrity Verdicts and Google Wallet / RCS on Android 7+
 description: README.md
 license: GPL-3.0
-homepage: https://github.com/osm0sis/PlayIntegrityFork
-support: https://xdaforums.com/t/module-play-integrity-fork-pifork.4761120/
+homepage: https://github.com/AndreiMikh/PlayIntegrityFork
 tags: [play, integrity, rcs, wallet, pif, pifork]
 icon: module/webroot/icon.svg
 
 authors:
-  - name: osm0sis
-    url: https://github.com/osm0sis
+  - name: AndreiMikh
+    url: https://github.com/AndreiMikh
 
 compatibility:
   androidMinApi: 24
