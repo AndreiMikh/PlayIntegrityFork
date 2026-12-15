@@ -142,7 +142,7 @@
   </div>
 
   <div class="card">
-    <div class="stat-top"><span class="lbl">AutoPIF</span></div>
+    <div class="stat-top"><span class="lbl">Auto-PIF</span></div>
     <div class="seg" id="seg">
       <button data-mode="match" id="segMatch">Auto-Match Device (Default)</button>
       <button data-mode="random" id="segRandom">Force Random</button>
@@ -158,15 +158,15 @@
     <details id="impBox">
       <summary>Import Custom Print<span class="chev">▾</span></summary>
       <label class="flag import-flag">
-        <span>Force migration to latest format</span>
+        <span>Force Migration to Latest Format</span>
         <span class="sw"><input type="checkbox" id="migrateForce"><i></i></span>
       </label>
 
-      <div class="hint" style="margin:10px 0">Select a local .prop file via Android File Picker:</div>
+      <div class="hint" style="margin:10px 0">Select a Local Prop File Bia Android File Picker:</div>
       <input type="file" id="filePicker" onchange="handleFileSelect(event)">
       <button onclick="document.getElementById('filePicker').click()" class="input-base browse-btn">Browse Local Storage...</button>
 
-      <div class="hint" style="margin:0 0 10px">Or download a .prop file via URL:</div>
+      <div class="hint" style="margin:0 0 10px">Or Download a Prop File Via URL:</div>
       <input type="text" id="customPrintInput" placeholder="https://..." class="input-base custom-input">
       <div class="util mt-0">
         <button onclick="submitCustomUrl()">Apply From URL</button>
@@ -216,7 +216,7 @@
   <div class="card" id="outCard">
     <details id="outBox">
       <summary>Output<span class="out-ctrl"><button type="button" id="termExpand" title="Fullscreen">⤢</button><span class="chev">▾</span></span></summary>
-      <div id="term"><span class="m">Ready.<br></span></div>
+      <div id="term"><span class="m">Ready<br></span></div>
     </details>
   </div>
 </div>
@@ -224,7 +224,7 @@
 <div class="modal-backdrop" id="editorModal">
   <div class="modal-card">
     <div class="modal-head">
-      <span class="lbl">custom.pif.prop</span>
+      <span class="lbl">Custom PIF Prop</span>
       <button class="ic" onclick="closePropEditor()" title="Close">✕</button>
     </div>
     <textarea id="propEditorArea" class="modal-area" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
@@ -237,7 +237,7 @@
 
 <div class="modal-backdrop" id="confirmModal">
   <div class="confirm-card">
-    <div class="confirm-msg" id="confirmMsg">Delete custom.pif.prop?</div>
+    <div class="confirm-msg" id="confirmMsg">Delete Custom PIF Prop?</div>
     <div class="util mt-0">
       <button id="confirmNo">No</button>
       <button class="primary" id="confirmYes">Yes</button>
@@ -311,7 +311,7 @@ async function refresh(){
   else if(isCanary){badge.textContent="● Canary";badge.className="badge canary";}
   else{badge.textContent="● Custom";badge.className="badge custom";}
 
-  $("#fp").textContent=has?fp:"No fingerprint — choose an option below.";
+  $("#fp").textContent=has?fp:"No Fingerprint — Choose an Option Below";
   const name=(val(map,"MANUFACTURER")+" "+val(map,"MODEL")).trim();
   const apiTarget=map["*api_level"]||map["ro.product.first_api_level"];
   const api=apiTarget?"First API "+apiTarget.value:"";
@@ -327,14 +327,14 @@ async function refresh(){
   $("#segMatch").classList.toggle("on",!rand);
   $("#segRandom").classList.toggle("on",rand);
   $("#hint").textContent=rand
-    ?"Force a random Pixel Canary print regardless of device."
-    :"Match Pixel Canary print on Beta/Canary Program supported Pixel devices, falling back to a random Pixel Canary print.";
+    ?"Force a Random Pixel Canary Print Regardless of Device"
+    :"Match Pixel Canary Print on Beta/Canary Program Supported Pixel Devices, Falling Back to a Random Pixel Canary Print";
 
   if(has){
     const fl=$("#flags");fl.innerHTML="";
     FLAGS.forEach(k=>{
       const v=map[k]?map[k].value:"";
-      // Show advanced custom spoofVendingFinger and spoofVendingSdk values as enabled
+      // show advanced custom spoofVendingFinger and spoofVendingSdk values as enabled
       const on=(k==="spoofVendingFinger"||k==="spoofVendingSdk")?(v!==""&&v!=="0"):(v==="1");
       const el=document.createElement("label");el.className="flag";
       el.innerHTML=`<span>${LABEL[k]}</span><span class="sw"><input type="checkbox" ${on?"checked":""}${isBusy?" disabled":""}><i></i></span>`;
@@ -357,7 +357,7 @@ async function autoPif(mode){
   try{
     const r=await exec(`sh ${MOD}/autopif4.sh ${args} 2>&1`);
     (r.stdout||"").replace(/\n$/,"").split("\n").forEach(l=>log(l,/error|fail/i.test(l)?"e":(/warn/i.test(l)?"w":null)));
-    log(r.errno===0?"✓ Canary fingerprint applied":"✗ exit "+r.errno,r.errno===0?"g":"e");
+    log(r.errno===0?"✓ Canary Fingerprint Applied":"✗ exit "+r.errno,r.errno===0?"g":"e");
   } catch(e){log(e.message,"e");}
   await refresh();
   busy(false);
@@ -377,13 +377,13 @@ async function killPi(){
     const r=await exec(`sh ${MOD}/killpi.sh 2>&1`);
     (r.stdout||"").replace(/\n$/,"").split("\n").filter(Boolean).forEach(l=>log(l,null));
   } catch(e){log(e.message,"e");}
-  log("✓ PI processes killed","g");
+  log("✓ PI Processes Killed","g");
 }
 
 async function setMode(mode){
   try{
-    if(mode==="random"){await exec(`touch ${MARK_SKIPMATCH}`);log("Create skipmatchdevice", "m");}
-    else{await exec(`rm -f ${MARK_SKIPMATCH}`);log("Remove skipmatchdevice", "m");}
+    if(mode==="random"){await exec(`touch ${MARK_SKIPMATCH}`);log("Create Skip Match Device", "m");}
+    else{await exec(`rm -f ${MARK_SKIPMATCH}`);log("Remove Skip Match Device", "m");}
     await refresh();
   } catch(e){log(e.message,"e");}
 }
@@ -405,18 +405,18 @@ async function handleFileSelect(event) {
   busy(true);
   await refresh();
   $("#outBox").open = true;
-  toast("Reading fingerprint from file…");
+  toast("Reading Fingerprint From File…");
   const reader = new FileReader();
   reader.onload = async function(e) {
     try {
       const text = e.target.result;
-      // Base64 encode to safely pass file contents through the root shell
+      // base64 encode to safely pass file contents through the root shell
       const b64 = btoa(unescape(encodeURIComponent(text)));
       await exec(`echo "${b64}" | base64 -d > ${CFG}`);
       log(`Copied ${file.name} to ${CFG}`, "m");
       await migrateCfg($("#migrateForce").checked?"-p":"");
       await killPi();
-      log(`✓ Local fingerprint applied`, "g");
+      log(`✓ Local Fingerprint Applied`, "g");
     } catch(err){log(err.message,"e");}
     await refresh();
     busy(false);
@@ -428,10 +428,10 @@ async function handleFileSelect(event) {
 async function submitCustomUrl() {
   let url = $("#customPrintInput").value.trim();
   if (!url || !url.startsWith("http")) {
-    toast("Please enter a valid http/https URL.");
+    toast("Please Enter a Valid URL");
     return;
   }
-  // Auto-convert standard GitHub blob links to raw.githubusercontent links
+  // auto-convert standard gitHub blob links to raw.githubusercontent links
   if (url.includes("github.com") && url.includes("/blob/")) {
     url = url.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/");
   }
@@ -439,18 +439,18 @@ async function submitCustomUrl() {
   busy(true);
   await refresh();
   $("#outBox").open = true;
-  toast("Fetching fingerprint from URL…");
+  toast("Fetching Fingerprint From URL…");
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const text = await response.text();
-    // Base64 encode to safely pass file contents through the root shell
+    // base64 encode to safely pass file contents through the root shell
     const b64 = btoa(unescape(encodeURIComponent(text)));
     await exec(`echo "${b64}" | base64 -d > ${CFG}`);
     log(`Downloaded ${url} to ${CFG}`, "m");
     await migrateCfg($("#migrateForce").checked?"-p":"");
     await killPi();
-    log(`✓ URL fingerprint applied`, "g");
+    log(`✓ URL Fingerprint Applied`, "g");
     $("#customPrintInput").value = "";
   } catch(err){log(`✗ Download failed: ${err.message}`, "e");}
   await refresh();
@@ -600,7 +600,7 @@ function closePropEditor() {
 
 async function savePropEditor() {
   let text = $("#propEditorArea").value;
-  // Ensure the text ends with a newline character
+  // ensure the text ends with a newline character
   if (text && !text.endsWith("\n")) text += "\n";
   closePropEditor();
   busy(true);
@@ -610,13 +610,13 @@ async function savePropEditor() {
     log(`Backed up ${CFG} to ${CFG}.bak`, "m");
     const b64 = btoa(unescape(encodeURIComponent(text)));
     await exec(`echo "${b64}" | base64 -d > ${CFG}`);
-    log(`Saved manual edits to ${CFG}`, "m");
+    log(`Saved Manual Edits to ${CFG}`, "m");
     await killPi();
-    toast("Saved custom.pif.prop");
-    log(`✓ custom.pif.prop updated`, "g");
+    toast("Saved Custom PIF Prop");
+    log(`✓ Custom PIF Prop Updated`, "g");
   } catch(e) {
     log(e.message, "e");
-    toast("Save failed");
+    toast("Save Failed");
   }
   await refresh();
   busy(false);
@@ -646,22 +646,22 @@ $("#verboseSelect").onchange = (e) => setFlag("verboseLogs", e.target.value);
 $("#skipAddProp").onchange = async (e) => {
   const on = e.target.checked;
   await exec(on ? `touch ${MARK_SKIPADD}` : `rm -f ${MARK_SKIPADD}`);
-  log(on ? "Create skipaddprop" : "Remove skipaddprop", "m");
-  toast("Reboot required to apply");
+  log(on ? "Create Skip Add Prop" : "Remove Skip Add Prop", "m");
+  toast("Reboot Required to Apply");
 };
 
 $("#skipDelProp").onchange = async (e) => {
   const on = e.target.checked;
   await exec(on ? `touch ${MARK_SKIPDEL}` : `rm -f ${MARK_SKIPDEL}`);
-  log(on ? "Create skipdelprop" : "Remove skipdelprop", "m");
-  toast("Reboot required to apply");
+  log(on ? "Create Skip Del Prop" : "Remove Skip Del Prop", "m");
+  toast("Reboot Required to Apply");
 };
 
 $("#skipPersistProp").onchange = async (e) => {
   const on = e.target.checked;
   await exec(on ? `touch ${MARK_SKIPPERSIST}` : `rm -f ${MARK_SKIPPERSIST}`);
-  log(on ? "Create skippersistprop" : "Remove skippersistprop", "m");
-  toast("Reboot required to apply");
+  log(on ? "Create Skip Persist Prop" : "Remove Skip Persist Prop", "m");
+  toast("Reboot Required to Apply");
 };
 
 // theme: system by default, manual override persisted
