@@ -1,11 +1,11 @@
 # Remove any definitely conflicting modules that are installed
 if [ -d /data/adb/modules/safetynet-fix ]; then
     touch /data/adb/modules/safetynet-fix/remove
-    ui_print "! Universal SafetyNet Fix (USNF) module will be removed on next reboot"
+    ui_print "! Universal SafetyNet Fix (USNF) Module will be Removed on Next Reboot"
 fi
 if [ -d /data/adb/modules/playintegrityfix ]; then
     touch /data/adb/modules/playintegrityfix/remove
-    ui_print "! Play Integrity Fix (PIF) module will be removed on next reboot"
+    ui_print "! Play Integrity Fix (PIF) Module will be Removed on Next Reboot"
 fi
 
 # Replace/hide conflicting custom ROM injection app folders/files to disable them
@@ -64,8 +64,8 @@ for APP in $(grep -v '^#' $LIST); do
             ;;
         esac
         if [[ -d "$APP" || "$APP" = *".apk" ]]; then
-            ui_print "! $(basename $APP .apk) ROM app disabled, please uninstall any user app versions/updates after next reboot"
-            [ "$HIDECFG" ] && ui_print "!  + $PKGNAME entry commented out in copied overlay config"
+            ui_print "! $(basename $APP .apk) ROM App Disabled, Please Uninstall Any User App Versions/Updates After Next Reboot"
+            [ "$HIDECFG" ] && ui_print "!  + $PKGNAME Entry Commented Out in Copied Overlay Config"
         fi
     fi
 done
