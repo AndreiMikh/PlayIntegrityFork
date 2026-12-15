@@ -1,6 +1,6 @@
 # Allow a scripts-only mode for older Android (<10) which may not require the Zygisk components
 if [ -f /data/adb/modules/playintegrityfork/scripts-only-mode -o -f /data/adb/modules/playintegrityfix/scripts-only-mode ]; then
-    ui_print "! Installing global scripts only; Zygisk attestation fallback and device spoofing disabled"
+    ui_print "! Installing Global Scripts Only; Zygisk Attestation Fallback and Device Spoofing Disabled"
     touch $MODPATH/scripts-only-mode
     sed -i 's/\(description=\)\(.*\)/\1[Scripts-only mode] \2/' $MODPATH/module.prop
     [ -f /data/adb/modules/playintegrityfork/uninstall.sh ] && sh /data/adb/modules/playintegrityfork/uninstall.sh
@@ -21,7 +21,7 @@ fi
 
 # Copy any disabled app files to updated module
 if [ -d /data/adb/modules/playintegrityfork/system ]; then
-    ui_print "- Restoring disabled ROM apps configuration"
+    ui_print "- Restoring Disabled ROM Apps Configuration"
     cp -afL /data/adb/modules/playintegrityfork/system $MODPATH
 fi
 
@@ -35,9 +35,9 @@ done
 
 # Support upgrading from previous module ID
 if [ -f "/data/adb/modules/playintegrityfix/migrate.sh" -o -f /data/adb/modules/playintegrityfix/scripts-only-mode ]; then
-    ui_print "! Migrating configuration to new playintegrityfork module ID"
+    ui_print "! Migrating Configuration to New PlayIntegrityFork Module ID"
     if [ -d /data/adb/modules/playintegrityfix/system ]; then
-        ui_print "- Restoring disabled ROM apps configuration"
+        ui_print "- Restoring Disabled ROM Apps Configuration"
         cp -afL /data/adb/modules/playintegrityfix/system $MODPATH
     fi
     for FILE in custom.app_replace_list.txt custom.pif.json custom.pif.prop skipaddprop skipdelprop skipmatchdevice skippersistprop uninstall.sh; do
@@ -50,7 +50,7 @@ fi
 
 # Warn if potentially conflicting modules are installed
 if [ -d /data/adb/modules/MagiskHidePropsConf ]; then
-    ui_print "! MagiskHidePropsConfig (MHPC) module may cause issues with PIF"
+    ui_print "! MagiskHidePropsConfig (MHPC) Module may Cause Issues with PlayIntegrityFork"
 fi
 
 # Run common tasks for installation and boot-time
