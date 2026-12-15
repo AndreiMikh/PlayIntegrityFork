@@ -1,9 +1,9 @@
 MODPATH="${0%/*}"
 
-# support launching WebUI from Magisk app then exit early
+# support launching web ui from magisk app then exit early
 if [ "$MMRL" != "true" ] && [[ -n "$MAGISKTMP" || "$TMPDIR" = *"magisk"* || "$_" = *"magisk"* ]]; then
     if pm path io.github.a13e300.ksuwebui >/dev/null 2>&1; then
-        echo "- Launching WebUI in KsuWebUIStandalone ..."
+        echo "- Launching WebUI in KernelSU WebUI Standalone..."
         am start -n "io.github.a13e300.ksuwebui/.WebUIActivity" -e id "playintegrityfork"
         exit 0
     fi
@@ -28,8 +28,8 @@ sh $MODPATH/autopif4.sh $MATCHFLAG || exit 1
 
 echo -e "\nDone!"
 
-# warn since APatch's implementation automatically closes if successful
+# warn since apatch's implementation automatically closes if successful
 if [ "$APATCH" = "true" ] && [ "$MMRL" != "true" ]; then
-    echo -e "\nClosing dialog in 20 seconds ..."
+    echo -e "\nClosing Dialog in 20 Seconds ..."
     sleep 20
 fi
