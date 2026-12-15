@@ -3,5 +3,5 @@ name=Play Integrity Fork
 version=v7.0.0
 versionCode=190001
 author=Andrei
-description=Fix Play Integrity verdicts and Google Wallet/RCS on Android 7+
+description=Fix Play Integrity Verdicts and Google Wallet / RCS on Android 7+
 updateJson=https://raw.githubusercontent.com/AndreiMikh/PlayIntegrityFork/main/update.json
