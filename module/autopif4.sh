@@ -17,8 +17,8 @@ until [ -z "$1" ]; do
   esac;
 done;
 
-echo "Pixel Canary PIF Prop Generator Script \
-  \n  by OSMOSIS";
+echo "Pixel Canary Prop Generator Script \
+  \n  by Andrei";
 
 case "$0" in
   *.sh) DIR="$0";;
@@ -190,7 +190,7 @@ esac;
 echo "$DEVICE_INITIAL_SDK_INT";
 [ "$DEVICE_INITIAL_SDK_INT" -gt 35 ] && warn "First API Level 36 and Greater may Require an RKP Keybox to Pass";
 
-item "Dumping Values to Minimal PIF Prop ...";
+item "Dumping Values to Minimal Prop ...";
 cat <<EOF | tee pif.prop;
 MANUFACTURER=Google
 MODEL=$MODEL
@@ -220,7 +220,7 @@ if [ -f "$MIGRATE" ]; then
     item "Retaining Existing Configuration ...";
   fi;
   [ -d /data/adb/tricky_store -o -d /data/adb/teesim -o -d /data/adb/omk ] && unset PATCH_COMMENT;
-  item "Converting PIF Prop to Custom PIF Prop ...";
+  item "Converting Prop to Custom Prop ...";
   rm -f pif.json custom.pif.json custom.pif.prop;
   sh $MIGRATE -i pif.prop;
   grep_config() {
