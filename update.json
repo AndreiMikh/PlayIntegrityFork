@@ -1,6 +1,6 @@
 {
-    "version": "v19",
+    "version": "v7.0.0",
     "versionCode": 190000,
-    "zipUrl": "https://github.com/osm0sis/PlayIntegrityFork/releases/download/v19/PlayIntegrityFork-v19.zip",
-    "changelog": "https://raw.githubusercontent.com/osm0sis/PlayIntegrityFork/main/CHANGELOG.md"
+    "zipUrl": "https://github.com/AndreiMikh/PlayIntegrityFork/releases/download/v7.0.0/PlayIntegrityFork-v7.0.0.zip",
+    "changelog": "https://raw.githubusercontent.com/AndreiMikh/PlayIntegrityFork/main/CHANGELOG.md"
 }
